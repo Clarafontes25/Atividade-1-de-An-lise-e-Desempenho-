@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <ctype.h>
+
+// Função para verificar se um número é primo
+int ehPrimo(int num) {
+    if (num < 2) return 0;
+    if (num == 2) return 1;
+    if (num % 2 == 0) return 0;
+    for (int i = 3; i <= sqrt(num); i += 2) {
+        if (num % i == 0) return 0;
+    }
+    return 1;
+}
+
+int main() {
+    int N;
+
+    printf("Digite um numero inteiro N (> 0): ");
+    if (scanf("%d", &N) != 1) { // Caso o usuário digite letra ou texto
+        printf("Entrada invalida! Digite apenas numeros inteiros.\n");
+        return 1;
+    }
+
+    if (N <= 0) {
+        printf("O valor de N deve ser maior que 0.\n");
+        return 1;
+    }
+
+    printf("\nValor de N: %d\n", N);
+    printf("Numeros primos entre 1 e %d:\n", N);
+
+    int contador = 0;
+    for (int i = 1; i <= N; i++) {
+        if (ehPrimo(i)) {
+            printf("%d ", i);
+            contador++;
+        }
+    }
+
+    printf("\nQuantidade de numeros primos encontrados: %d\n", contador);
+
+    return 0;
+}
